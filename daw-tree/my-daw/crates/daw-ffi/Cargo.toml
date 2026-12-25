@@ -1,0 +1,17 @@
+[package]
+name = "daw-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+daw-core.workspace = true
+daw-rt-protocol.workspace = true
+daw-app.workspace = true
+
+[build-dependencies]
+# Для автогенерации C# обёрток раскомментируйте и добавьте csbindgen:
+# csbindgen = "..."

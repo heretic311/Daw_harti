@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MyDaw.App.Views.Shell.BrowserPanel">
+  <Border Padding="8">
+    <TextBlock Text="Браузер семплов / плагинов" />
+  </Border>
+</UserControl>

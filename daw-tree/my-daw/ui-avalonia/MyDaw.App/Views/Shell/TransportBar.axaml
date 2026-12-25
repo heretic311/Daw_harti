@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MyDaw.App.Views.Shell.TransportBar">
+  <StackPanel Orientation="Horizontal" Spacing="8" Margin="8">
+    <Button Content="Play" />
+    <Button Content="Stop" />
+    <TextBlock VerticalAlignment="Center" Text="BPM: 120.0" />
+  </StackPanel>
+</UserControl>

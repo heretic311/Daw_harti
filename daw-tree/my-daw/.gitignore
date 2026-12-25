@@ -1,0 +1,11 @@
+/target
+**/bin/
+**/obj/
+*.dll
+*.so
+*.dylib
+*.pdb
+.vs/
+.idea/
+.vscode/
+.DS_Store

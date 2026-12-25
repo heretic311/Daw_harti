@@ -1,0 +1,56 @@
+Полное концептуальное дерево проекта DAW (с обоими вариантами UI: Rust/Vizia и C#/Avalonia + FFI)
+================================================================================================
+
+my-daw/
+├── Cargo.toml                  # Корневой Cargo workspace (общие зависимости и профили)
+├── Cargo.lock
+├── crates/                     # Все модули ядра на Rust
+│   ├── daw-core/               # Базовые типы: ID, время (семплы/такты), dB/gain, ошибки
+│   ├── daw-rt-protocol/        # Контракт UI ↔ DSP: команды, телеметрия, lock-free буферы
+│   ├── daw-dsp/                # Чистый DSP: фильтры, FFT, ресемплинг, time-stretch
+│   ├── daw-plugin-host/        # Сканирование, запуск и песочница CLAP/VST3 (clack)
+│   ├── daw-engine/             # Real-time граф аудио, микшер, транспорт, cpal callback
+│   ├── daw-media/              # Кодеки (WAV/FLAC/MP3), дисковый стриминг, кэш вейвформ
+│   ├── daw-midi/               # MIDI-порты (midir), парсинг и экспорт .mid (midly)
+│   ├── daw-project/            # Модель документа, Undo/Redo, сериализация (serde)
+│   ├── daw-app/                # Оркестратор: связывает проект, движок, медиа и потоки
+│   ├── daw-ffi/                # [Вариант C#] Тонкий extern "C" мост + csbindgen
+│   └── daw-ui-vizia/           # [Вариант Rust] Интерфейс DAW на vizia + Skia-холсте
+├── plugins/                    # Встроенные плагины (nice-plug + vizia-plug)
+│   ├── eq/
+│   ├── compressor/
+│   └── synth/
+├── ui-avalonia/                # [Вариант C#] Если UI пишется на Avalonia + SkiaSharp
+│   ├── MyDaw.sln
+│   ├── MyDaw.Interop/          # Сгенерированные P/Invoke обёртки из daw-ffi
+│   └── MyDaw.App/              # Окна, ViewModels, панели и холст таймлайна
+├── assets/                     # Темы (CSS/XAML), шрифты, SVG-иконки, пресеты
+├── tests/                      # Интеграционные тесты (оффлайн-рендер, проверка RT)
+└── xtask/                      # Автоматизация сборки (бандлы, релизы, упаковка плагинов)
+
+Деление файлов внутри самых крупных папок
+-----------------------------------------
+
+crates/daw-engine/src/
+├── io.rs              # Настройка и callback cpal, переключение устройств и буфера
+├── graph.rs           # Топология узлов, порядок обхода, суммирование шин и сайдчейн
+├── mixer.rs           # Канальные линейки, панорама, solo/mute, измерители уровней
+├── transport.rs       # play/stop/loop, счётчик позиции воспроизведения, метроном
+├── automation.rs      # Чтение и сглаживание точек автоматизации в реальном времени
+└── offline_render.rs  # Экспорт микса (bounce) быстрее реального времени
+
+crates/daw-ui-vizia/src/  (или ui-avalonia/MyDaw.App/)
+├── bridge/ (или ViewModels/)  # Адаптер к daw-app: опрос пикметров, отправка команд
+├── shell/                     # Транспорт, браузер семплов, инспектор, настройки
+├── mixer/                     # Канальные полосы, фейдеры, посылы, слоты эффектов
+└── canvas/                    # Кастомная отрисовка напрямую через Skia:
+    ├── timeline.rs            #   таймлайн
+    ├── piano_roll.rs          #   Piano Roll
+    ├── waveform.rs            #   вейвформы (по mipmaps из daw-media)
+    └── automation_lane.rs     #   дорожки автоматизации
+
+crates/daw-plugin-host/src/
+├── scanner.rs         # Обход папок в отдельном процессе (crash-safe)
+├── clap_host.rs       # Адаптер для CLAP
+├── vst3_host.rs       # Адаптер для VST3
+└── sandbox.rs         # Обмен по IPC и разделяемой памяти для вынесенных плагинов

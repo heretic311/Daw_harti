@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MyDaw.App.Views.Mixer.ChannelStrip">
+  <Border Padding="6" Width="76">
+    <TextBlock Text="CH" HorizontalAlignment="Center" />
+  </Border>
+</UserControl>

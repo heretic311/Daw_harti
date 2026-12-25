@@ -1,0 +1,66 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/daw-core",
+    "crates/daw-rt-protocol",
+    "crates/daw-dsp",
+    "crates/daw-plugin-host",
+    "crates/daw-engine",
+    "crates/daw-media",
+    "crates/daw-midi",
+    "crates/daw-project",
+    "crates/daw-app",
+    "crates/daw-ffi",
+    "plugins/eq",
+    "plugins/compressor",
+    "plugins/synth",
+    "tests",
+    "xtask",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+# Внутренние крейты workspace (единые пути)
+daw-core = { path = "crates/daw-core" }
+daw-rt-protocol = { path = "crates/daw-rt-protocol" }
+daw-dsp = { path = "crates/daw-dsp" }
+daw-plugin-host = { path = "crates/daw-plugin-host" }
+daw-engine = { path = "crates/daw-engine" }
+daw-media = { path = "crates/daw-media" }
+daw-midi = { path = "crates/daw-midi" }
+daw-project = { path = "crates/daw-project" }
+daw-app = { path = "crates/daw-app" }
+
+# Внешние зависимости подключайте через `cargo add` (зафиксируют актуальные версии):
+# cpal = "..."
+# rtrb = "..."
+# triple_buffer = "..."
+# basedrop = "..."
+# atomic_float = "..."
+# fundsp = "..."
+# rustfft = "..."
+# realfft = "..."
+# rubato = "..."
+# signalsmith-stretch = "..."
+# clack-host = "..."
+# symphonia = "..."
+# hound = "..."
+# flacenc = "..."
+# midir = "..."
+# midly = "..."
+# midi-msg = "..."
+# serde = { version = "...", features = ["derive"] }
+# serde_json = "..."
+# csbindgen = "..."
+
+# Оптимизируем зависимости даже в debug-сборке, чтобы DSP не трещал при разработке
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

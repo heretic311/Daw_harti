@@ -1,0 +1,170 @@
+daw-all-code-and-tree/
+├── examples/
+│   ├── 01_nih_plug_egui_gain_meter/
+│   │   ├── src/
+│   │   │   └── lib.rs
+│   │   └── Cargo.toml
+│   ├── 02_ringbuf_spsc/
+│   │   └── snippet.rs
+│   ├── 03_ffi_rust_csharp/
+│   │   ├── lib.rs
+│   │   └── NativeAudio.cs
+│   ├── 04_cpal_audio_callback/
+│   │   └── callback_snippet.rs
+│   └── 05_workspace_root_template/
+│       └── Cargo.toml
+├── my-daw/
+│   ├── assets/
+│   │   ├── fonts/
+│   │   │   └── README.md
+│   │   ├── icons/
+│   │   │   └── README.md
+│   │   ├── presets/
+│   │   │   └── README.md
+│   │   └── themes/
+│   │       └── README.md
+│   ├── crates/
+│   │   ├── daw-app/
+│   │   │   ├── src/
+│   │   │   │   ├── bridge.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   └── session.rs
+│   │   │   └── Cargo.toml
+│   │   ├── daw-core/
+│   │   │   ├── src/
+│   │   │   │   ├── error.rs
+│   │   │   │   ├── ids.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   ├── math.rs
+│   │   │   │   └── time.rs
+│   │   │   └── Cargo.toml
+│   │   ├── daw-dsp/
+│   │   │   ├── src/
+│   │   │   │   ├── fft.rs
+│   │   │   │   ├── filters.rs
+│   │   │   │   ├── gain.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   └── meter.rs
+│   │   │   └── Cargo.toml
+│   │   ├── daw-engine/
+│   │   │   ├── src/
+│   │   │   │   ├── automation.rs
+│   │   │   │   ├── graph.rs
+│   │   │   │   ├── io.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   ├── mixer.rs
+│   │   │   │   ├── offline_render.rs
+│   │   │   │   └── transport.rs
+│   │   │   └── Cargo.toml
+│   │   ├── daw-ffi/
+│   │   │   ├── src/
+│   │   │   │   ├── engine_api.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   ├── project_api.rs
+│   │   │   │   ├── telemetry_api.rs
+│   │   │   │   └── types.rs
+│   │   │   ├── build.rs
+│   │   │   └── Cargo.toml
+│   │   ├── daw-media/
+│   │   │   ├── src/
+│   │   │   │   ├── decoder.rs
+│   │   │   │   ├── encoder.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   ├── streaming.rs
+│   │   │   │   └── waveform_cache.rs
+│   │   │   └── Cargo.toml
+│   │   ├── daw-midi/
+│   │   │   ├── src/
+│   │   │   │   ├── file_io.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   ├── message.rs
+│   │   │   │   └── ports.rs
+│   │   │   └── Cargo.toml
+│   │   ├── daw-plugin-host/
+│   │   │   ├── src/
+│   │   │   │   ├── clap_host.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   ├── sandbox.rs
+│   │   │   │   ├── scanner.rs
+│   │   │   │   └── vst3_host.rs
+│   │   │   └── Cargo.toml
+│   │   ├── daw-project/
+│   │   │   ├── src/
+│   │   │   │   ├── clip.rs
+│   │   │   │   ├── document.rs
+│   │   │   │   ├── history.rs
+│   │   │   │   ├── lib.rs
+│   │   │   │   ├── serializer.rs
+│   │   │   │   └── track.rs
+│   │   │   └── Cargo.toml
+│   │   └── daw-rt-protocol/
+│   │       ├── src/
+│   │       │   ├── commands.rs
+│   │       │   ├── lib.rs
+│   │       │   ├── ring_buffer.rs
+│   │       │   └── telemetry.rs
+│   │       └── Cargo.toml
+│   ├── plugins/
+│   │   ├── compressor/
+│   │   │   ├── src/
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   ├── eq/
+│   │   │   ├── src/
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   └── synth/
+│   │       ├── src/
+│   │       │   └── lib.rs
+│   │       └── Cargo.toml
+│   ├── tests/
+│   │   ├── tests/
+│   │   │   └── engine_integration.rs
+│   │   └── Cargo.toml
+│   ├── ui-avalonia/
+│   │   ├── MyDaw.App/
+│   │   │   ├── Canvas/
+│   │   │   │   ├── AutomationLaneCanvas.cs
+│   │   │   │   ├── PianoRollCanvas.cs
+│   │   │   │   ├── TimelineCanvas.cs
+│   │   │   │   └── WaveformRenderer.cs
+│   │   │   ├── ViewModels/
+│   │   │   │   ├── MainWindowViewModel.cs
+│   │   │   │   ├── MixerViewModel.cs
+│   │   │   │   └── TransportViewModel.cs
+│   │   │   ├── Views/
+│   │   │   │   ├── Mixer/
+│   │   │   │   │   ├── ChannelStrip.axaml
+│   │   │   │   │   ├── ChannelStrip.axaml.cs
+│   │   │   │   │   ├── MixerPanel.axaml
+│   │   │   │   │   └── MixerPanel.axaml.cs
+│   │   │   │   ├── Shell/
+│   │   │   │   │   ├── BrowserPanel.axaml
+│   │   │   │   │   ├── BrowserPanel.axaml.cs
+│   │   │   │   │   ├── InspectorPanel.axaml
+│   │   │   │   │   ├── InspectorPanel.axaml.cs
+│   │   │   │   │   ├── TransportBar.axaml
+│   │   │   │   │   └── TransportBar.axaml.cs
+│   │   │   │   ├── MainWindow.axaml
+│   │   │   │   └── MainWindow.axaml.cs
+│   │   │   ├── App.axaml
+│   │   │   ├── App.axaml.cs
+│   │   │   ├── MyDaw.App.csproj
+│   │   │   └── Program.cs
+│   │   ├── MyDaw.Interop/
+│   │   │   ├── DawEngineHandle.cs
+│   │   │   ├── MyDaw.Interop.csproj
+│   │   │   ├── NativeMethods.cs
+│   │   │   └── NativeTypes.cs
+│   │   ├── Directory.Build.props
+│   │   └── MyDaw.sln
+│   ├── xtask/
+│   │   ├── src/
+│   │   │   └── main.rs
+│   │   └── Cargo.toml
+│   ├── .gitignore
+│   ├── Cargo.toml
+│   └── README.md
+├── ARCHITECTURE_TREE_FULL.txt
+├── FOLDER_TREE.txt
+└── README.md

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>MyDaw.App</AssemblyName>
+    <RootNamespace>MyDaw.App</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MyDaw.Interop\MyDaw.Interop.csproj" />
+  </ItemGroup>
+
+  <!--
+    Установите актуальные пакеты перед первой сборкой:
+      dotnet add package Avalonia
+      dotnet add package Avalonia.Desktop
+      dotnet add package Avalonia.Themes.Fluent
+      dotnet add package SkiaSharp
+  -->
+
+  <!-- Автоматически копируем собранную Rust-библиотеку рядом с исполняемым файлом -->
+  <ItemGroup>
+    <None Include="..\libs\daw_ffi.dll" Condition="Exists('..\libs\daw_ffi.dll')" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\libs\libdaw_ffi.so" Condition="Exists('..\libs\libdaw_ffi.so')" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\libs\libdaw_ffi.dylib" Condition="Exists('..\libs\libdaw_ffi.dylib')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

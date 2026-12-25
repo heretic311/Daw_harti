@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="using:MyDaw.App.Views.Shell"
+        xmlns:mixer="using:MyDaw.App.Views.Mixer"
+        x:Class="MyDaw.App.Views.MainWindow"
+        Title="MyDaw"
+        Width="1280"
+        Height="760">
+  <DockPanel>
+    <shell:TransportBar DockPanel.Dock="Top" Height="48" />
+    <shell:BrowserPanel DockPanel.Dock="Left" Width="240" />
+    <shell:InspectorPanel DockPanel.Dock="Right" Width="260" />
+    <mixer:MixerPanel DockPanel.Dock="Bottom" Height="220" />
+    <Border Padding="8">
+      <TextBlock VerticalAlignment="Center"
+                 HorizontalAlignment="Center"
+                 Text="TimelineCanvas (SkiaSharp) — замените на кастомный холст из Canvas/" />
+    </Border>
+  </DockPanel>
+</Window>

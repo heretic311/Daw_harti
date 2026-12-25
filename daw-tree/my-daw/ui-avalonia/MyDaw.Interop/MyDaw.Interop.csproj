@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MyDaw.Interop</AssemblyName>
+    <RootNamespace>MyDaw.Interop</RootNamespace>
+  </PropertyGroup>
+  <!-- Не имеет внешних NuGet-зависимостей: собирается сразу после `dotnet build`. -->
+</Project>

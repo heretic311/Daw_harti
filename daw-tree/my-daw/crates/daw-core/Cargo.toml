@@ -1,0 +1,8 @@
+[package]
+name = "daw-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Намеренно без зависимостей: только чистые примитивы и математика.

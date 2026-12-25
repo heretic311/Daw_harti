@@ -1,0 +1,10 @@
+[package]
+name = "daw-midi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+daw-core.workspace = true
+daw-rt-protocol.workspace = true
+# Рекомендуется: midir, midly, midi-msg

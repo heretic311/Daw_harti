@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "plugins/*", "xtask"]
+
+[workspace.dependencies]
+cpal = "*" # замените на актуальные версии крейтов
+rtrb = "*"
+triple_buffer = "*"
+basedrop = "*"
+# ...остальные общие зависимости
+
+# Оптимизируем сторонние DSP/аудио-библиотеки даже в режиме разработки
+[profile.dev.package."*"]
+opt-level = 3

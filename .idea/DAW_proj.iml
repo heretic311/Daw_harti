@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/examples/01_nih_plug_egui_gain_meter/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-app/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-core/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-dsp/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-engine/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-ffi/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-media/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-midi/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-plugin-host/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-project/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/crates/daw-rt-protocol/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/plugins/compressor/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/plugins/eq/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/plugins/synth/src" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/daw-tree/my-daw/xtask/src" isTestSource="false" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>

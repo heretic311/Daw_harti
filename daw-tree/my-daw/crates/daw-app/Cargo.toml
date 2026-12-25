@@ -1,0 +1,15 @@
+[package]
+name = "daw-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+daw-core.workspace = true
+daw-rt-protocol.workspace = true
+daw-dsp.workspace = true
+daw-plugin-host.workspace = true
+daw-engine.workspace = true
+daw-media.workspace = true
+daw-midi.workspace = true
+daw-project.workspace = true

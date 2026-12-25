@@ -1,0 +1,10 @@
+[package]
+name = "plugin-eq"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+daw-core.workspace = true
+daw-dsp.workspace = true
+# Для сборки как VST3/CLAP добавьте `nice-plug` (и `vizia-plug` при необходимости).

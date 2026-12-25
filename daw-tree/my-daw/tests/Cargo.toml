@@ -1,0 +1,10 @@
+[package]
+name = "daw-integration-tests"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dev-dependencies]
+daw-core.workspace = true
+daw-rt-protocol.workspace = true
+daw-app.workspace = true
